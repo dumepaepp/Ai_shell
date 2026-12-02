@@ -1,101 +1,342 @@
-AI Shell: Your Command-Line Copilot
-AI Shell is an intelligent, multi-modal command-line assistant designed to bridge the gap between natural language and complex shell operations. It leverages the power of Large Language Models (LLMs) to translate your requests into executable commands, assist with conversational guidance, and even integrate with specialized tools like the Metasploit Framework.
+# AI Shell 🤖
+Sm9uQXJ2ZU92ZXNlbg==
+<div align="center">
 
-Whether you're a beginner learning the ropes or a seasoned expert looking to accelerate your workflow, AI Shell is your ultimate command-line copilot.
+**Your Intelligent Command-Line Copilot**
 
-🚀 Evolution: From Simple Translator to Powerful Assistant
-The journey from version 0.0.3 to the current release marks a significant architectural and functional leap. The tool has evolved from a basic single-purpose translator into a sophisticated, multi-tool platform.
+<!-- Core badges -->
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![GitHub Release](https://img.shields.io/github/v/release/GizzZmo/Ai_shell?include_prereleases&sort=semver)](https://github.com/GizzZmo/Ai_shell/releases)
 
-Key Enhancements Since v0.0.3:
-Multi-Modal Architecture: The single "translator" mode has been expanded into three distinct operating modes:
+<!-- Workflow badges -->
+[![CI](https://github.com/GizzZmo/Ai_shell/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GizzZmo/Ai_shell/actions/workflows/ci.yml)
+[![Security](https://github.com/GizzZmo/Ai_shell/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/GizzZmo/Ai_shell/actions/workflows/security.yml)
+[![Documentation](https://github.com/GizzZmo/Ai_shell/actions/workflows/documentation.yml/badge.svg?branch=main)](https://github.com/GizzZmo/Ai_shell/actions/workflows/documentation.yml)
+[![Performance](https://github.com/GizzZmo/Ai_shell/actions/workflows/performance.yml/badge.svg?branch=main)](https://github.com/GizzZmo/Ai_shell/actions/workflows/performance.yml)
+[![Deployment Assets](https://github.com/GizzZmo/Ai_shell/actions/workflows/deployment-assets.yml/badge.svg?branch=main)](https://github.com/GizzZmo/Ai_shell/actions/workflows/deployment-assets.yml)
 
-Command Translator: The original, direct prompt -> command functionality.
+<!-- Quality badges -->
+[![Codecov](https://codecov.io/gh/GizzZmo/Ai_shell/branch/main/graph/badge.svg)](https://codecov.io/gh/GizzZmo/Ai_shell)
+[![CodeQL](https://github.com/GizzZmo/Ai_shell/workflows/Security/badge.svg)](https://github.com/GizzZmo/Ai_shell/security/code-scanning)
 
-AI Assistant: A conversational, stateful chat mode for general assistance, explanations, and multi-step tasks.
+<!-- Community badges -->
+[![GitHub issues](https://img.shields.io/github/issues/GizzZmo/Ai_shell)](https://github.com/GizzZmo/Ai_shell/issues)
+[![GitHub pull requests](https://img.shields.io/github/issues-pr/GizzZmo/Ai_shell)](https://github.com/GizzZmo/Ai_shell/pulls)
+[![GitHub stars](https://img.shields.io/github/stars/GizzZmo/Ai_shell?style=social)](https://github.com/GizzZmo/Ai_shell/stargazers)
 
-Metasploit Assistant: A specialized mode that launches msfconsole in an interactive session, with an AI expert ready to guide your penetration testing workflow.
+*Transform natural language into powerful shell commands with AI*
 
-Interactive Tool Integration: The most significant architectural change is the move from basic subprocess calls to a pseudoterminal (pty). This allows AI Shell to run and interact with stateful, persistent applications like msfconsole, capturing real-time output and maintaining the tool's internal state (e.g., set variables, active modules).
+[🚀 Quick Start](#quick-start) • [📖 Documentation](#documentation) • [🤝 Contributing](CONTRIBUTING.md)  
+[🐛 Issues](https://github.com/GizzZmo/Ai_shell/issues) • [📊 Workflow Status](WORKFLOW_STATUS.md)
 
-Advanced LLM Interaction:
+</div>
 
-Specialized System Prompts: Each mode now uses a unique, carefully crafted system prompt that primes the LLM for the specific context (general shell vs. Metasploit).
+---
 
-Conversational Memory: The Assistant and Metasploit modes maintain a chat history, allowing for follow-up questions and context-aware responses.
+## Overview
 
-Enhanced Local LLM Support (Ollama):
+AI Shell is an intelligent, multi-modal command-line assistant that bridges the gap between natural language and complex shell operations. Powered by Large Language Models (LLMs), it translates your requests into executable commands, provides conversational guidance, and integrates with specialized tools like the Metasploit Framework and Wapiti.
 
-Setup and model pulling is now automated.
+Whether you're a beginner learning the command line or a seasoned expert looking to accelerate your workflow, AI Shell adapts to your needs.
 
-The script checks for available memory and provides a menu of well-tested local models.
+## ✨ Key Features
 
-Data-Driven Improvement: A feedback loop (log_training_pair) has been introduced, allowing users to confirm correct commands or provide corrections. This creates a valuable dataset for future fine-tuning of the AI model.
+- **🔄 Multi-Modal Architecture**: Four distinct operating modes for different use cases
+- **🧠 Advanced LLM Integration**: Support for both cloud (Gemini) and local (Ollama) models
+- **🔒 Security-First Design**: Built-in command validation and user confirmation
+- **📊 Command Audit Logging**: Comprehensive security tracking and compliance reporting
+- **🛡️ Enhanced Threat Detection**: 25+ dangerous command patterns with smart matching
+- **💬 Conversational Memory**: Context-aware responses with chat history
+- **🛠️ Tool Integration**: Native PTY-based support for penetration testing and web scanning workflows
+- **📊 Learning Capability**: Feedback loop for continuous improvement via training data collection
 
-Improved User Experience: The command execution now streams output in real-time, providing a much better experience for long-running processes. The UI has been enhanced with more distinct colors and clearer instructions.
+## 🎯 Operating Modes
 
-🔥 Core Features & Operating Modes
-1. Command Translator Mode
-The classic AI Shell experience. Describe what you want to do in plain English, and the AI will provide the exact shell command.
+### 1. Command Translator Mode
+Transform natural language into precise shell commands.
 
-Input: > find all files larger than 100MB in my home directory
+```
+> find all files larger than 100MB in my home directory
+→ find ~ -type f -size +100M
+```
 
-Output: find ~ -type f -size +100M
+### 2. AI Assistant Mode
+Conversational partner for complex command-line tasks with explanations and guidance.
 
-2. AI Assistant Mode
-A conversational partner for your command-line tasks. Ask for explanations, get help with complex workflows, or have the AI generate commands in a chat-like interface.
-
+```
 You: How can I check which processes are using the most memory?
+Assistant: On Linux, you can use the 'ps' command combined with 'sort':
 
-Assistant: On Linux, you can use the 'ps' command combined with 'sort'. Here is a command that should work for you: \``bash
-ps aux --sort=-%mem | head -n 10
+    ps aux --sort=-%mem | head -n 10
+
+This lists all running processes, sorts them by memory usage in descending
+order, and shows the top 10.
 ```
-This command lists all running processes, sorts them by memory usage in descending order, and shows you the top 10.`
 
-3. Metasploit Assistant Mode
-Your personal cybersecurity expert. This mode launches an interactive msfconsole session and provides an AI assistant that is specifically trained to help with penetration testing tasks.
+### 3. Metasploit Assistant Mode
+Your personal cybersecurity expert with direct `msfconsole` integration via a pseudoterminal session. Type regular `msfconsole` commands as usual; prefix a line with `?` to ask the AI for guidance.
 
-Direct Interaction: Type any msfconsole command directly.
-
-AI Guidance: Prefix your request with ? to ask the AI for help.
-
-Input: ? search for exploits related to the log4j vulnerability
-
-Assistant: Of course. You can search for Log4j exploits using the 'search' command. Here is a precise command: \``bash
-search cve:2021-44228
 ```
-Would you like me to run this command for you?`
+msf6 > hosts
 
-🛠️ Setup & Usage
-Prerequisites
-Python 3.8+
+? search for Log4j exploits
+Assistant: You can search for Log4j exploits using the 'search' command:
 
-Metasploit Framework: Required only for the Metasploit Assistant mode. Ensure msfconsole is in your system's PATH.
+    search cve:2021-44228
 
-Ollama (Optional): Required for running local LLMs.
+Would you like me to run this command for you?
+```
 
-Installation
-Clone the repository:
+### 4. Wapiti Assistant Mode
+AI-guided web application security scanning via a Bash session with `wapiti` available. Prefix prompts with `?` to get AI-generated scan commands.
 
-git clone <repository-url>
-cd ai-shell
+```
+$ ? scan example.com for XSS vulnerabilities
+Assistant: To scan for XSS vulnerabilities, run:
 
-Install Python dependencies:
+    wapiti -u http://example.com -m xss --scope domain
+```
 
-pip install -r requirements.txt 
-# Or manually: pip install google-generativeai requests
+## 🚀 Quick Start
 
-Configuration
-LLM Provider: On startup, you will be prompted to choose between Gemini (cloud) or a Local LLM (Ollama).
+### Prerequisites
 
-API Key (for Gemini): If you choose Gemini, you will be prompted for your API key. You can also set it as an environment variable to avoid entering it each time:
+- **Python 3.9+**
+- **Metasploit Framework** (optional, for Metasploit mode)
+- **Wapiti** (optional, for Wapiti mode — `pip install wapiti3` or `sudo apt install wapiti`)
+- **Ollama** (optional, for local LLMs)
 
-export API_KEY="your_gemini_api_key_here"
+### Installation
 
-Local Model (for Ollama): If you choose a local LLM, the script will guide you through selecting a model and will automatically pull it if it's not already installed.
+#### Option 1: From Source (Recommended)
 
-Running the Application
-Simply execute the Python script:
+```bash
+# Clone the repository
+git clone https://github.com/GizzZmo/Ai_shell.git
+cd Ai_shell
 
-python ai_shell_metasploit.py
+# Install dependencies
+pip install -r requirements.txt
 
-Follow the on-screen prompts to select your desired operating mode and LLM provider.
+# Install the package
+pip install -e .
+```
+
+#### Option 2: Using Setup Scripts
+
+**Linux/Mac:**
+```bash
+chmod +x install.sh
+./install.sh
+```
+
+**Windows:**
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+.\install.ps1
+```
+
+### Configuration
+
+1. **Copy the example configuration:**
+   ```bash
+   cp config.yaml.example config.yaml
+   ```
+
+2. **Set your API key** (for Gemini):
+   ```bash
+   export GEMINI_API_KEY="your_api_key_here"
+   ```
+
+3. **For local LLMs**, install Ollama:
+   ```bash
+   # Install Ollama (Linux)
+   curl -fsSL https://ollama.ai/install.sh | sh
+
+   # Pull a model
+   ollama pull llama3
+   ```
+
+### Usage
+
+```bash
+# Interactive mode selection
+ai-shell
+
+# Direct modes
+ai-shell --mode translator
+ai-shell --mode assistant
+ai-shell --mode metasploit
+ai-shell --mode wapiti
+
+# Specify provider
+ai-shell --provider local
+ai-shell --provider gemini --api-key your_key
+
+# Use custom config
+ai-shell --config myconfig.yaml
+
+# Adjust safety and logging
+ai-shell --no-confirmation
+ai-shell --log-level DEBUG
+```
+
+For a full CLI reference and mode-by-mode walkthrough, see [docs/USAGE.md](docs/USAGE.md).
+
+## 📖 Documentation
+
+Browse focused guides:
+- [Usage Guide](docs/USAGE.md) — CLI flags, modes, and provider selection
+- [Configuration Guide](docs/CONFIGURATION.md) — config structure, profiles, and templates
+- [Architecture Overview](docs/ARCHITECTURE.md) — component and data-flow diagrams
+- [Examples & Tutorials](docs/EXAMPLES.md) — practical prompts and scripts
+- [Troubleshooting](docs/TROUBLESHOOTING.md) — common fixes and debugging tips
+
+## 🔧 Development
+
+### Project Structure
+
+```
+Ai_shell/
+├── ai_shell/           # Main package
+│   ├── __init__.py     # Package metadata and version
+│   ├── main.py         # Application entry point and mode loops
+│   ├── config.py       # Configuration management (YAML + env vars)
+│   ├── llm.py          # LLM provider integrations and system prompts
+│   ├── executor.py     # Command execution, security, and training logger
+│   └── ui.py           # Terminal colors and formatting utilities
+├── tests/              # Test suite
+├── docs/               # Focused documentation guides
+├── config.yaml.example # Example configuration file
+├── install.sh          # Linux/Mac installer
+├── install.ps1         # Windows installer
+├── setup.py            # Package setup
+└── requirements.txt    # Runtime dependencies
+```
+
+### Testing
+
+```bash
+# Install development dependencies
+pip install pytest pytest-cov black flake8
+
+# Run all tests
+python -m pytest
+
+# Run with coverage
+python -m pytest --cov=ai_shell
+```
+
+### Code Style
+
+```bash
+# Format code
+black ai_shell/ tests/
+
+# Check style
+flake8 ai_shell/ tests/
+```
+
+## 🔒 Security
+
+- **API Keys**: Store securely using environment variables; never commit them to source control
+- **Command Review**: Always review AI-generated commands before execution
+- **Confirmation Prompts**: Enabled by default; use `--no-confirmation` only in trusted environments
+- **Dangerous Command Blocking**: Configurable list of patterns blocked before execution
+- **Local LLMs**: Consider Ollama for sensitive or air-gapped environments
+
+See [SECURITY.md](SECURITY.md) for the full security policy and responsible disclosure process.
+
+## 🔄 CI/CD & Workflow System
+
+AI Shell uses a comprehensive GitHub Actions workflow system to ensure code quality, security, and reliability:
+
+### 🛠️ Automated Workflows
+
+#### **Continuous Integration (CI)**
+- ✅ **Multi-OS Testing**: Tests run on Ubuntu, Windows, and macOS
+- ✅ **Python Versions**: Supports Python 3.9, 3.10, 3.11, and 3.12
+- ✅ **Code Quality**: Automated linting with flake8 and formatting checks with black
+- ✅ **Test Coverage**: pytest with coverage reporting to Codecov
+- ✅ **Package Installation**: Validates the package can be installed and used
+
+#### **Security Scanning**
+- 🔒 **CodeQL Analysis**: Advanced code security scanning with extended queries
+- 🔒 **Dependency Scanning**: Automated vulnerability checks using Safety
+- 🔒 **Secrets Detection**: Trivy scans for exposed secrets in the codebase
+- 🔒 **License Compliance**: Verifies all dependencies use compatible licenses
+- 🔒 **Scheduled Scans**: Daily security checks to catch new vulnerabilities
+
+#### **Documentation**
+- 📖 **Markdown Validation**: Ensures all documentation is syntactically correct
+- 📖 **Link Checking**: Validates internal and external links
+- 📖 **Automated Deployment**: Builds and deploys docs to GitHub Pages with MkDocs
+
+#### **Performance Monitoring**
+- ⚡ **Benchmark Tests**: Measures performance of core components
+- ⚡ **Memory Profiling**: Tracks memory usage and detects leaks
+- ⚡ **Weekly Runs**: Regular performance regression testing
+
+#### **Release Automation**
+- 🚀 **Automated Releases**: Tag-based releases to GitHub and PyPI
+- 🚀 **Changelog Generation**: Automatic changelog from git commits
+- 🚀 **Package Building**: Builds and validates distribution packages
+- 🚀 **Pre-release Support**: Handles alpha, beta, and RC releases
+
+#### **Smart Automation**
+- 🏷️ **Auto-labeling**: Automatically labels issues and PRs based on content
+- 🏷️ **Size Detection**: Labels PRs by change size (XS, S, M, L, XL)
+- 📊 **Status Dashboard**: Daily workflow status reports and repository statistics
+
+### 📊 Workflow Status
+
+Check our [Workflow Status Dashboard](WORKFLOW_STATUS.md) for real-time status of all workflows, or view the [Actions tab](https://github.com/GizzZmo/Ai_shell/actions) for detailed run history.
+
+### 🔧 Running Workflows Locally
+
+You can run tests and checks locally before pushing:
+
+```bash
+# Run tests
+python -m pytest tests/ -v --cov=ai_shell
+
+# Check code style
+flake8 ai_shell/ tests/
+black --check ai_shell/ tests/
+
+# Run security checks
+pip install safety
+safety check
+```
+
+## 🤝 Contributing
+
+We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+### Quick Steps
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Make your changes with tests
+4. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- **Google Gemini** for powerful language model capabilities
+- **Ollama** community for local LLM support
+- **Metasploit Framework** for penetration testing integration
+- **Wapiti** for web application security scanning
+
+## 📞 Support
+
+- **Issues**: [GitHub Issues](https://github.com/GizzZmo/Ai_shell/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/GizzZmo/Ai_shell/discussions)
+
+---
+
+**⚠️ Disclaimer**: AI Shell executes system commands. Always review commands before execution and use appropriate security measures. The developers are not responsible for any damage caused by misuse of this tool.

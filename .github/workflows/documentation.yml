@@ -1,0 +1,204 @@
+name: Documentation
+
+on:
+  push:
+    branches: [ main, master ]
+    paths: 
+      - 'docs/**'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+      - 'SECURITY.md'
+      - 'WORKFLOW_STATUS.md'
+      - 'mkdocs.yml'
+      - '*.md'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'docs/**'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+      - 'SECURITY.md'
+      - 'WORKFLOW_STATUS.md'
+      - 'mkdocs.yml'
+      - '*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  validate-docs:
+    name: Validate Documentation
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v5
+
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.11'
+
+    - name: Install validation tools
+      run: |
+        pip install markdown
+        npm install -g markdown-link-check
+
+    - name: Validate markdown syntax
+      run: |
+        pip install markdown
+        python -c "
+        import markdown, glob, sys
+        files = glob.glob('**/*.md', recursive=True)
+        for f in files:
+            if '/.git/' not in f and '/node_modules/' not in f:
+                try:
+                    with open(f) as file: markdown.markdown(file.read())
+                    print(f'✅ {f} OK')
+                except Exception as e:
+                    print(f'❌ {f} error: {e}'); sys.exit(1)
+        "
+
+    - name: Check internal links
+      run: |
+        python -c "
+        import re, glob, os, sys
+
+        def extract_links(content):
+            # Remove fenced code blocks to avoid matching code patterns as links
+            content = re.sub(r'\`\`\`.*?\`\`\`', '', content, flags=re.DOTALL)
+            # Remove inline code spans
+            content = re.sub(r'\`[^\`]+\`', '', content)
+            # Find all markdown links: [text](url)
+            return re.findall(r'\[[^\]]*\]\(([^)]+)\)', content)
+
+        broken = []
+        for f in sorted(glob.glob('**/*.md', recursive=True)):
+            if '/.git/' in f or '/node_modules/' in f:
+                continue
+            with open(f) as file:
+                content = file.read()
+            for link in extract_links(content):
+                # Skip external links and anchor-only links
+                if link.startswith('http') or link.startswith('#') or link.startswith('mailto:'):
+                    continue
+                # Strip any anchor fragment from the path
+                path_part = link.split('#')[0]
+                if not path_part:
+                    continue
+                target = os.path.normpath(os.path.join(os.path.dirname(f), path_part))
+                if not os.path.exists(target):
+                    print(f'Broken internal link in {f}: {link}')
+                    broken.append((f, link))
+                else:
+                    print(f'OK in {f}: {link}')
+
+        if broken:
+            sys.exit(1)
+        "
+
+    - name: Check documentation completeness
+      run: |
+        # Ensure key documentation files exist
+        required_docs=("README.md" "CONTRIBUTING.md" "docs/EXAMPLES.md" "docs/ARCHITECTURE.md")
+        for doc in "${required_docs[@]}"; do
+          if [[ ! -f "$doc" ]]; then
+            echo "❌ Missing required documentation: $doc"
+            exit 1
+          else
+            echo "✅ Found: $doc"
+          fi
+        done
+
+    - name: Validate code examples in docs
+      run: |
+        python -c "
+        import re, ast, glob
+        for f in glob.glob('**/*.md', recursive=True):
+            if '/.git/' not in f and '/node_modules/' not in f:
+                with open(f) as file: content = file.read()
+                blocks = re.findall(r'```python\n(.*?)\n```', content, re.DOTALL)
+                for i, block in enumerate(blocks):
+                    if any(x in block for x in ['import', 'def ', 'class ']):
+                        try: ast.parse(block); print(f'✅ Code block {i+1} in {f} OK')
+                        except SyntaxError as e: print(f'❌ Syntax error in {f}: {e}')
+        "
+
+  build-docs:
+    name: Build Documentation Site
+    runs-on: ubuntu-latest
+    needs: validate-docs
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v5
+
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        pip install mkdocs mkdocs-material
+        pip install -r requirements.txt
+
+    - name: Prepare documentation sources
+      run: |
+        mkdir -p docs
+        cp README.md docs/index.md
+        cp CONTRIBUTING.md docs/CONTRIBUTING.md
+        cp SECURITY.md docs/SECURITY.md
+        cp WORKFLOW_STATUS.md docs/WORKFLOW_STATUS.md
+        python - <<'PY'
+        from pathlib import Path
+
+        replacements = {
+            "docs/USAGE.md": "USAGE.md",
+            "docs/CONFIGURATION.md": "CONFIGURATION.md",
+            "docs/ARCHITECTURE.md": "ARCHITECTURE.md",
+            "docs/EXAMPLES.md": "EXAMPLES.md",
+            "docs/TROUBLESHOOTING.md": "TROUBLESHOOTING.md",
+            "(LICENSE)": "(https://github.com/GizzZmo/Ai_shell/blob/main/LICENSE)",
+        }
+
+        for relative_path, extra_replacements in {
+            "docs/index.md": replacements,
+            "docs/EXAMPLES.md": {"../CONTRIBUTING.md": "CONTRIBUTING.md"},
+        }.items():
+            path = Path(relative_path)
+            content = path.read_text(encoding="utf-8")
+            for old, new in extra_replacements.items():
+                content = content.replace(old, new)
+            path.write_text(content, encoding="utf-8")
+        PY
+
+    - name: Build documentation
+      run: mkdocs build --strict
+
+    - name: Setup Pages
+      uses: actions/configure-pages@v4
+
+    - name: Upload artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: './site'
+
+  deploy-docs:
+    name: Deploy Documentation
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build-docs
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    steps:
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4

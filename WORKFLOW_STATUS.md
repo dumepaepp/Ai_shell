@@ -1,0 +1,35 @@
+# 🚀 AI Shell - Workflow Status Dashboard
+
+*Last updated: 2026-10-13T15:20:03.852Z*
+
+| Workflow | Status | Last Run | Duration | Branch |
+|----------|--------|----------|----------|--------|
+| CI | ✅ success | 9/24/2026 | 2m | main |
+| Security | ❌ failure | 10/13/2026 | 0m | main |
+| Documentation | ✅ success | 8/3/2026 | 5m | main |
+| Performance | ❌ failure | 10/12/2026 | 0m | main |
+| Release | ❓ No runs | N/A | N/A | N/A |
+| deployment-assets | ✅ success | 9/24/2026 | 0m | main |
+
+## 📊 Repository Statistics
+
+- **Stars:** 2
+- **Forks:** 0
+- **Open Issues:** 0
+- **Open PRs:** 0
+- **Last Updated:** 10/5/2026
+
+## 🏆 Workflow Badges
+
+[![CI](https://github.com/GizzZmo/Ai_shell/actions/workflows/ci.yml/badge.svg)](https://github.com/GizzZmo/Ai_shell/actions/workflows/ci.yml) [![Security](https://github.com/GizzZmo/Ai_shell/actions/workflows/security.yml/badge.svg)](https://github.com/GizzZmo/Ai_shell/actions/workflows/security.yml) [![Documentation](https://github.com/GizzZmo/Ai_shell/actions/workflows/documentation.yml/badge.svg)](https://github.com/GizzZmo/Ai_shell/actions/workflows/documentation.yml) [![Deployment Assets](https://github.com/GizzZmo/Ai_shell/actions/workflows/deployment-assets.yml/badge.svg)](https://github.com/GizzZmo/Ai_shell/actions/workflows/deployment-assets.yml)
+
+## 🔗 Quick Links
+
+- [📋 All Workflows](https://github.com/GizzZmo/Ai_shell/actions)
+- [🐛 Report Issues](https://github.com/GizzZmo/Ai_shell/issues/new/choose)
+- [💡 Discussions](https://github.com/GizzZmo/Ai_shell/discussions)
+- [📖 Documentation](https://gizzzmo.github.io/Ai_shell/)
+- [🤝 Contributing](https://github.com/GizzZmo/Ai_shell/blob/main/CONTRIBUTING.md)
+
+---
+*This dashboard is automatically updated by GitHub Actions.*
